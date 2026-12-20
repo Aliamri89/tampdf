@@ -135,13 +135,13 @@ export default async function HomePage({
           <span aria-hidden className="h-px w-8 shrink-0 bg-brand-500 sm:w-16" />
         </div>
 
-        <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+        <h1 className="mt-6 text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
           <HighlightedText text={dict.home.hero.title} highlight={highlight} />
         </h1>
 
         <div className="mx-auto mt-6 max-w-2xl sm:mt-8">
           {/* Says what the box below actually does, since it is one specific tool. */}
-          <p className="mb-2.5 text-sm font-semibold uppercase tracking-wide text-foreground/50">
+          <p className="mx-auto mb-4 w-fit rounded-2xl bg-brand-50 px-5 py-2.5 text-2xl font-extrabold leading-tight tracking-tight text-brand-700 dark:bg-brand-500/10 dark:text-brand-400 sm:text-3xl lg:text-4xl">
             {dict.home.quickStart}
           </p>
           <HeroUploader />
