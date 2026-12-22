@@ -3,9 +3,8 @@ export function downloadBlob(blob: Blob, filename: string) {
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
-  document.body.appendChild(link);
+  // Never added to the page: analytics scripts watch the page and would see the file name.
   link.click();
-  document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
 

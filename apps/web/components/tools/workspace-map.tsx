@@ -185,8 +185,16 @@ const workspaceMap: Record<string, ComponentType> = {
  * happen inside a Client Component: indexing into a plain object exported
  * from a "use client" module from within a Server Component doesn't
  * reliably resolve to the underlying component across the RSC boundary.
+ *
+ * `data-clarity-mask` keeps the visitor's files private: Microsoft Clarity
+ * never receives the text (file names) or images (previews) inside it. It
+ * changes nothing on the visitor's own screen.
  */
 export function ToolWorkspace({ slug }: { slug: string }) {
   const Workspace = workspaceMap[slug];
-  return Workspace ? <Workspace /> : null;
+  return Workspace ? (
+    <div data-clarity-mask="true">
+      <Workspace />
+    </div>
+  ) : null;
 }

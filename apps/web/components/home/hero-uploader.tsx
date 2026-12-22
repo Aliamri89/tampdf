@@ -24,7 +24,14 @@ const CompressPdfWorkspace = dynamic(
   { loading: HeroUploaderPlaceholder, ssr: false },
 );
 
-/** The real Compress PDF tool, embedded at the top of the homepage. */
+/**
+ * The real Compress PDF tool, embedded at the top of the homepage. Masked from
+ * Microsoft Clarity for the same reason as ToolWorkspace (workspace-map.tsx).
+ */
 export function HeroUploader() {
-  return <CompressPdfWorkspace />;
+  return (
+    <div data-clarity-mask="true">
+      <CompressPdfWorkspace />
+    </div>
+  );
 }
