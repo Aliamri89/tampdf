@@ -10,7 +10,8 @@ import { clampToSafeCanvasSize, releaseCanvas } from "@/lib/canvas-limits";
  *
  * - puts JPEG files into the PDF untouched (a JPEG is already valid PDF image
  *   data), by reference to the picked file, so they are never loaded into
- *   JavaScript memory at all;
+ *   JavaScript memory at all (the EXIF rotation phones store beside the pixels
+ *   is applied on the page, since PDF viewers ignore it);
  * - decodes other images (PNG, WebP, …) natively, one at a time and in strips
  *   of rows, and compresses the pixels with the browser's own deflate;
  * - assembles the result as a `Blob` of parts, so no single huge buffer is built.
@@ -47,6 +48,47 @@ interface JpegInfo {
   height: number;
   components: number;
   bits: number;
+  orientation: number;
+}
+
+/** The EXIF orientation (1–8) stored in a JPEG's APP1 segment; 1 (upright) when absent or unreadable. */
+function readExifOrientation(segment: Uint8Array): number {
+  const view = new DataView(segment.buffer, segment.byteOffset, segment.byteLength);
+  // "Exif\0\0", then a TIFF header: byte order, 42, offset of the first directory.
+  if (segment.length < 14 || view.getUint32(0) !== 0x45786966) return 1;
+  const tiff = 6;
+  const little = view.getUint16(tiff) === 0x4949;
+  const directory = tiff + view.getUint32(tiff + 4, little);
+  if (directory + 2 > segment.length) return 1;
+  const count = view.getUint16(directory, little);
+  for (let entry = directory + 2, i = 0; i < count && entry + 12 <= segment.length; i++, entry += 12) {
+    if (view.getUint16(entry, little) !== 0x0112) continue;
+    const value = view.getUint16(entry + 8, little);
+    return value >= 1 && value <= 8 ? value : 1;
+  }
+  return 1;
+}
+
+/** The `cm` matrix that draws an image upright in the box x, y, w, h for its EXIF orientation. */
+function placementMatrix(orientation: number, x: number, y: number, w: number, h: number): number[] {
+  switch (orientation) {
+    case 2:
+      return [-w, 0, 0, h, x + w, y];
+    case 3:
+      return [-w, 0, 0, -h, x + w, y + h];
+    case 4:
+      return [w, 0, 0, -h, x, y + h];
+    case 5:
+      return [0, -h, -w, 0, x + w, y + h];
+    case 6:
+      return [0, -h, w, 0, x, y + h];
+    case 7:
+      return [0, h, w, 0, x, y];
+    case 8:
+      return [0, h, -w, 0, x + w, y];
+    default:
+      return [w, 0, 0, h, x, y];
+  }
 }
 
 /** Reads a JPEG's size and colour channels from its header segments (only a few small reads). */
@@ -56,6 +98,7 @@ async function readJpegInfo(file: Blob): Promise<JpegInfo | null> {
   const head = await read(0, 2);
   if (head[0] !== 0xff || head[1] !== 0xd8) return null;
   let pos = 2;
+  let orientation = 1;
   while (pos < file.size) {
     const marker = await read(pos, 4);
     if (marker.length < 2 || marker[0] !== 0xff) return null;
@@ -79,12 +122,17 @@ async function readJpegInfo(file: Blob): Promise<JpegInfo | null> {
         height: (frame[1] << 8) | frame[2],
         width: (frame[3] << 8) | frame[4],
         components: frame[5],
+        orientation,
       };
       const valid =
         info.width > 0 && info.height > 0 && [1, 3, 4].includes(info.components) && info.bits === 8;
       return valid ? info : null;
     }
     if (code === 0xd9 || code === 0xda) return null; // image data before any frame header
+    // The orientation sits in the first directory, at the start of the EXIF segment.
+    if (code === 0xe1 && orientation === 1) {
+      orientation = readExifOrientation(await read(pos + 4, Math.min(length - 2, 4096)));
+    }
     pos += 2 + length;
   }
   return null;
@@ -199,6 +247,7 @@ export async function writeImagesPdf(files: File[], options: WriteOptions = {}):
 
     let width: number;
     let height: number;
+    let orientation = 1;
     const jpeg = await readJpegInfo(file);
     if (jpeg) {
       ({ width, height } = jpeg);
@@ -212,6 +261,9 @@ export async function writeImagesPdf(files: File[], options: WriteOptions = {}):
         file,
       );
       object(maskId, "null");
+      // From here on, width and height are those of the upright picture.
+      orientation = jpeg.orientation;
+      if (orientation >= 5) [width, height] = [height, width];
     } else {
       const pixels = await compressPixels(file);
       ({ width, height } = pixels);
@@ -250,9 +302,8 @@ export async function writeImagesPdf(files: File[], options: WriteOptions = {}):
     const background = options.whiteBackground
       ? `1 1 1 rg 0 0 ${num(pageWidth)} ${num(pageHeight)} re f\n`
       : "";
-    const content = new Blob([
-      `${background}q ${num(drawWidth)} 0 0 ${num(drawHeight)} ${num(x)} ${num(y)} cm /Im0 Do Q\n`,
-    ]);
+    const matrix = placementMatrix(orientation, x, y, drawWidth, drawHeight).map(num).join(" ");
+    const content = new Blob([`${background}q ${matrix} cm /Im0 Do Q\n`]);
     streamObject(contentId, "", content);
     object(
       pageId,
