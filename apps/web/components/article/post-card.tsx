@@ -22,7 +22,7 @@ export function PostCard({
       href={`/${locale}/blog/${post.slug}`}
       className="group overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-brand-300"
     >
-      {image && <ArticleImage image={image} className="h-40 w-full" />}
+      {image && <ArticleImage image={image} className="aspect-[40/21] w-full" />}
       <div className="p-4">
         <Heading className="font-semibold text-foreground group-hover:text-brand-600">{post.title}</Heading>
         {post.excerpt && (

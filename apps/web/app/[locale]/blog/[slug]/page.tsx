@@ -218,7 +218,7 @@ export default async function BlogPostPage({
               <ArticleImage
                 image={image}
                 priority
-                className="mt-6 aspect-[16/9] w-full rounded-xl border border-border"
+                className="mt-6 aspect-[40/21] w-full rounded-xl border border-border"
               />
             )}
           </header>
