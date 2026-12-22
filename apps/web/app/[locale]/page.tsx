@@ -3,6 +3,7 @@ import {
   getLocalizedSiteConfig,
   getLocalizedTools,
   isValidLocale,
+  localeDirection,
   toArticleLocale,
 } from "@tampdf/config";
 import { notFound } from "next/navigation";
@@ -17,6 +18,7 @@ import {
   WhySection,
 } from "@/components/home/home-sections";
 import { ToolsGrid, type GridTool } from "@/components/home/tools-grid";
+import { PrivacyTile } from "@/components/home/privacy-tile";
 import { PageBackdrop } from "@/components/page-backdrop";
 import { Container } from "@/components/ui/container";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -135,17 +137,17 @@ export default async function HomePage({
           <span aria-hidden className="h-px w-8 shrink-0 bg-brand-500 sm:w-16" />
         </div>
 
-        <h1 className="mt-6 text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+        <h1 className="mt-6 text-balance text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
           <HighlightedText text={dict.home.hero.title} highlight={highlight} />
         </h1>
 
-        <div className="mx-auto mt-6 max-w-2xl sm:mt-8">
-          {/* Says what the box below actually does, since it is one specific tool. */}
-          <p className="mx-auto mb-4 w-fit rounded-2xl bg-brand-50 px-5 py-2.5 text-2xl font-extrabold leading-tight tracking-tight text-brand-700 dark:bg-brand-500/10 dark:text-brand-400 sm:text-3xl lg:text-4xl">
-            {dict.home.quickStart}
-          </p>
-          <HeroUploader />
-        </div>
+        {/* Says what the box below actually does, since it is one specific tool. */}
+        <p className="mx-auto mb-4 mt-6 w-fit rounded-lg bg-brand-50 px-5 py-2.5 text-2xl font-extrabold leading-tight tracking-tight text-brand-700 dark:bg-brand-500/10 dark:text-brand-400 sm:text-3xl lg:text-4xl">
+          {dict.home.quickStart}
+        </p>
+      </Container>
+      <Container maxWidth="5xl">
+        <HeroUploader />
       </Container>
 
       {/* `id`s kept for the footer's "+N more" column links (`#pdf` / `#image`). */}
@@ -155,7 +157,7 @@ export default async function HomePage({
           <h2 className="mb-6 text-center text-2xl font-bold tracking-tight text-foreground sm:mb-8 sm:text-3xl">
             {dict.home.moreTools}
           </h2>
-          <ToolsGrid locale={locale} tools={tools} imageLabel={imageLabel} />
+          <ToolsGrid locale={locale} tools={tools} imageLabel={imageLabel} filler={<PrivacyTile dict={dict} rtl={localeDirection[locale] === "rtl"} />} />
         </Container>
       </section>
 

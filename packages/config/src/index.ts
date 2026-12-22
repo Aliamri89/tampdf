@@ -89,7 +89,7 @@ export const siteConfig = {
   url: "https://tampdf.com",
   tagline: "All Your PDF Tools in One Place",
   description:
-    "Free, fast, and easy-to-use PDF tools — no installs, no sign-ups. Everything runs securely in your browser.",
+    "Free, fast, and easy-to-use PDF tools with no installs and no sign-ups. Everything runs securely in your browser.",
 };
 
 /**

@@ -31,6 +31,7 @@ export const fi: DeepPartial<Dictionary> = {
       title: "Ilmaiset PDF- ja kuvatyökalut selaimessasi",
       dropLabel: "Vedä ja pudota PDF-tiedosto tähän",
       uploadButton: "Lataa",
+      uploadMore: "Lataa lisää tiedostoja",
     },
     moreTools: "Lisää työkaluja",
     quickStart: "Pikakäynnistys · Pakkaa PDF",

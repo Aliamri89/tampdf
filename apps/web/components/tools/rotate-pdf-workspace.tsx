@@ -175,6 +175,7 @@ export function RotatePdfWorkspace() {
       <FileDropzone
         accept={[".pdf"]}
         multiple
+        currentCount={entries.length}
         disabled={status === "processing"}
         onFilesAdded={handleFilesAdded}
         label={dict.dropLabel}

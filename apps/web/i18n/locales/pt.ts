@@ -31,6 +31,7 @@ export const pt: DeepPartial<Dictionary> = {
       title: "Ferramentas gratuitas de PDF e imagens no seu navegador",
       dropLabel: "Arraste e solte um arquivo PDF aqui",
       uploadButton: "Enviar",
+      uploadMore: "Enviar mais arquivos",
     },
     moreTools: "Mais ferramentas",
     quickStart: "Início rápido · Comprimir PDF",

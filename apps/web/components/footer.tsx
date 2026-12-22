@@ -7,6 +7,7 @@ import {
   type Locale,
 } from "@tampdf/config";
 import { ConsentSettingsButton } from "@/components/consent/consent-settings-button";
+import { FooterContact } from "@/components/footer-contact";
 import { LanguageMenu } from "@/components/language-menu";
 import { Logo } from "@/components/logo";
 import { Container } from "@/components/ui/container";
@@ -44,15 +45,15 @@ function FooterColumn({
   return (
     <div>
       <h3 className="text-base font-bold text-foreground">{title}</h3>
-      <ul className="mt-2.5 space-y-0.5">
+      <ul className="mt-2">
         {links.map((link) => (
           <li key={link.href}>
             <Link
               href={link.href}
               className={
                 link.accent
-                  ? "text-[15px] font-medium text-brand-500 transition-colors hover:text-brand-600"
-                  : "text-[15px] text-foreground/70 transition-colors hover:text-brand-500"
+                  ? "inline-block py-1 text-[15px] font-medium text-brand-600 transition-colors hover:text-brand-700 dark:text-brand-400"
+                  : "inline-block py-1 text-[15px] text-foreground/70 transition-colors hover:text-brand-600"
               }
             >
               {link.label}
@@ -92,9 +93,10 @@ export async function Footer({ locale }: { locale: Locale }) {
 
   return (
     <footer className="mt-12 border-t border-border bg-surface-muted/50">
-      <Container className="py-8">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-7 text-start sm:grid-cols-3 sm:gap-8 lg:grid-cols-5">
-          <div className="col-span-2 flex flex-col items-start sm:col-span-3 lg:col-span-1">
+      <Container className="pb-8 pt-9">
+        <FooterContact locale={locale} text={dict.staticPages.contactUs.intro} label={dict.footer.contactUs} />
+        <div className="grid grid-cols-2 gap-x-8 gap-y-7 text-start sm:grid-cols-4 sm:gap-8 lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))]">
+          <div className="col-span-2 flex flex-col items-start sm:col-span-4 lg:col-span-1">
             <Logo locale={locale} />
             <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-foreground/70">
               {siteConfig.description}
@@ -110,9 +112,9 @@ export async function Footer({ locale }: { locale: Locale }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={link.platform}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-foreground/60 transition-colors hover:border-brand-300 hover:text-brand-600"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground/70 transition-colors hover:border-brand-300 hover:text-brand-600"
                     >
-                      <SocialIcon size={15} />
+                      <SocialIcon size={18} />
                     </a>
                   );
                 })}
@@ -146,7 +148,7 @@ export async function Footer({ locale }: { locale: Locale }) {
             extra={
               // Only when some service may need consent (otherwise there is nothing to manage).
               services.anyService ? (
-                <ConsentSettingsButton className="text-[15px] text-foreground/70 transition-colors hover:text-brand-500" />
+                <ConsentSettingsButton className="py-1 text-start text-[15px] text-foreground/70 transition-colors hover:text-brand-600" />
               ) : undefined
             }
           />

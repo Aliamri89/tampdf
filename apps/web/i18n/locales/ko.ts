@@ -31,6 +31,7 @@ export const ko: DeepPartial<Dictionary> = {
       title: "브라우저에서 바로 쓰는 무료 PDF·이미지 도구",
       dropLabel: "PDF 파일을 여기에 끌어다 놓으세요",
       uploadButton: "업로드",
+      uploadMore: "파일 더 업로드하기",
     },
     moreTools: "더 많은 도구",
     quickStart: "빠른 시작 · PDF 압축",

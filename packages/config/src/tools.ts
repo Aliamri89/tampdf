@@ -309,7 +309,7 @@ const allTools: ToolDefinition[] = [
       {
         question: "How do I choose which pages go into each file?",
         answer:
-          'Use the ranges field: something like "1-3, 5, 8-10" produces three PDFs — pages 1 to 3, page 5 on its own, and pages 8 to 10. Or switch to "every N pages" to cut the document into equal chunks.',
+          'Use the ranges field: something like "1-3, 5, 8-10" produces three PDFs: pages 1 to 3, page 5 on its own, and pages 8 to 10. Or switch to "every N pages" to cut the document into equal chunks.',
       },
       {
         question: "Do the split files keep their original quality?",
@@ -362,7 +362,7 @@ const allTools: ToolDefinition[] = [
       {
         question: "Can I remove every page?",
         answer:
-          "No — at least one page must remain, so the button is disabled if you've selected all of them.",
+          "No. At least one page must remain, so the button is disabled if you've selected all of them.",
       },
       {
         question: "Does deleting pages shrink the file size?",
@@ -408,12 +408,12 @@ const allTools: ToolDefinition[] = [
       {
         question: "Can I reverse the entire document?",
         answer:
-          "Yes — drag pages into reverse order, or use the move buttons. Any number of pages can be rearranged in one pass.",
+          "Yes. Drag pages into reverse order, or use the move buttons. Any number of pages can be rearranged in one pass.",
       },
       {
         question: "Will reordering change the page content?",
         answer:
-          "No. Only the page order changes — text, images, and layout on each page stay exactly the same.",
+          "No. Only the page order changes. The text, images, and layout on each page stay exactly the same.",
       },
       {
         question: "Is the PDF uploaded anywhere?",
@@ -461,7 +461,7 @@ const allTools: ToolDefinition[] = [
       {
         question: "Can I crop a scanned document to remove the black border?",
         answer:
-          "Yes — that's a common use. Increase the margins until the preview shows only the content you want to keep.",
+          "Yes, that's a common use. Increase the margins until the preview shows only the content you want to keep.",
       },
       {
         question: "Is my file uploaded to a server?",
@@ -509,7 +509,7 @@ const allTools: ToolDefinition[] = [
       {
         question: "Can I make a PDF smaller in file size with this?",
         answer:
-          "Not directly — this changes page dimensions, not file weight. Use Compress PDF to reduce the file size.",
+          "Not directly. This changes page dimensions, not file weight. Use Compress PDF to reduce the file size.",
       },
       {
         question: "Are my files uploaded anywhere?",
@@ -580,7 +580,7 @@ const allTools: ToolDefinition[] = [
     shortName: "Extract Pages",
     actionLabel: "Extract pages",
     shortDescription:
-      "Pull selected pages out of a PDF into a new file — or save each page as its own PDF.",
+      "Pull selected pages out of a PDF into a new file, or save each page as its own PDF.",
     longDescription: [
       "Extract PDF Pages lets you pick exactly the pages you need from a document and save them as a new PDF. See a thumbnail of every page, tap the ones to keep, and download them together — or as separate one-page PDFs in a ZIP.",
       "Your original file stays unchanged, and pages are copied as-is, so text, images, and formatting are untouched. Everything happens in your browser, so the PDF is never uploaded.",
@@ -644,7 +644,7 @@ const allTools: ToolDefinition[] = [
       {
         question: "Can I start numbering from a number other than 1?",
         answer:
-          "Yes. Set any starting number — handy when your PDF is a chapter or appendix of a larger document.",
+          "Yes. Set any starting number, which is handy when your PDF is a chapter or appendix of a larger document.",
       },
       {
         question: "Can I leave the cover page unnumbered?",
@@ -701,7 +701,7 @@ const allTools: ToolDefinition[] = [
       {
         question: "Can the watermark be removed later?",
         answer:
-          "It's saved as a standard watermark object, so tools that understand watermarks — including TAMPDF's Remove Watermark — can remove it. It isn't a security feature.",
+          "It's saved as a standard watermark object, so tools that understand watermarks can remove it. It isn't a security feature.",
       },
       {
         question: "Is my PDF uploaded anywhere?",
@@ -793,7 +793,7 @@ const allTools: ToolDefinition[] = [
       {
         question: "What resolution are the images?",
         answer:
-          "Standard renders at 108 dpi, High at 144 dpi, and Maximum at 216 dpi — high enough for printing most documents.",
+          "Standard renders at 108 dpi, High at 144 dpi, and Maximum at 216 dpi, high enough for printing most documents.",
       },
       {
         question: "How do I get all the pages at once?",
@@ -844,7 +844,7 @@ const allTools: ToolDefinition[] = [
       {
         question: "What page size will the PDF use?",
         answer:
-          "Choose A4 or Letter — each image is fitted to the page and turned landscape when needed — or “Fit image” to make each page exactly the size of its image.",
+          "Choose A4 or Letter, where each image is fitted to the page and turned landscape when needed, or “Fit image” to make each page exactly the size of its image.",
       },
       {
         question: "Are my images uploaded?",
@@ -880,7 +880,7 @@ const allTools: ToolDefinition[] = [
       {
         question: "What's the difference between flipping and rotating?",
         answer:
-          "Rotating turns a page in 90° steps. Flipping creates a mirror image, so text reads backwards — which is what you need for transfers and some print jobs.",
+          "Rotating turns a page in 90° steps. Flipping creates a mirror image, so text reads backwards, which is what you need for transfers and some print jobs.",
       },
       {
         question: "Can I flip just one page?",
@@ -1050,7 +1050,7 @@ const allTools: ToolDefinition[] = [
     name: "Resize Image",
     actionLabel: "Resize images",
     shortDescription:
-      "Change the width and height of JPG, PNG, and WEBP images — by percentage or exact pixels.",
+      "Change the width and height of JPG, PNG, and WEBP images by percentage or exact pixels.",
     longDescription: [
       "Resize Image changes the dimensions of your photos and graphics. Scale by percentage, or type an exact width and height with the aspect ratio locked so nothing looks stretched. Resize several images at once and download them together in a .zip.",
       "Images keep their original format, and high-quality smoothing keeps downscaled images crisp. Everything runs in your browser, so your images are never uploaded.",
@@ -1076,7 +1076,7 @@ const allTools: ToolDefinition[] = [
       {
         question: "What format is the resized image?",
         answer:
-          "The same as the original — JPG stays JPG, PNG stays PNG, and WEBP stays WEBP where your browser supports it.",
+          "The same as the original. JPG stays JPG, PNG stays PNG, and WEBP stays WEBP where your browser supports it.",
       },
       {
         question: "Are my images uploaded?",
@@ -1135,7 +1135,7 @@ const allTools: ToolDefinition[] = [
     slug: "flip-image",
     name: "Flip Image",
     actionLabel: "Flip images",
-    shortDescription: "Mirror images horizontally or vertically — one at a time or in bulk.",
+    shortDescription: "Mirror images horizontally or vertically, one at a time or in bulk.",
     longDescription: [
       "Flip Image creates a mirror image of your photos: left to right, or top to bottom. It's handy for fixing selfies taken with a front camera, making reflections, or preparing designs for print transfers.",
       "Flip several images at once, preview the result instantly, and download them in their original format. Everything runs in your browser, so your images are never uploaded.",
@@ -1160,7 +1160,7 @@ const allTools: ToolDefinition[] = [
       {
         question: "Does flipping reduce quality?",
         answer:
-          "No noticeable loss — PNG stays lossless, and JPG and WEBP are saved at high quality.",
+          "No noticeable loss. PNG stays lossless, and JPG and WEBP are saved at high quality.",
       },
       {
         question: "Are my images uploaded?",
@@ -1240,7 +1240,7 @@ const allTools: ToolDefinition[] = [
       {
         question: "Will converting JPG to PNG improve quality?",
         answer:
-          "No — detail already lost in the JPG can't be restored. But PNG prevents any further loss when you edit and save again.",
+          "No. Detail already lost in the JPG can't be restored. But PNG prevents any further loss when you edit and save again.",
       },
       {
         question: "Why is the PNG larger than the JPG?",
@@ -1331,7 +1331,7 @@ const allTools: ToolDefinition[] = [
       {
         question: "Is WEBP smaller than JPG?",
         answer:
-          "Usually, yes — WEBP often saves a significant amount of space at similar quality, which helps pages load faster.",
+          "Usually, yes. WEBP often saves a significant amount of space at similar quality, which helps pages load faster.",
       },
       {
         question: "Do all browsers support WEBP?",

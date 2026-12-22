@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 const MAX_WIDTHS = {
   "2xl": "max-w-2xl",
   "3xl": "max-w-3xl",
+  "5xl": "max-w-5xl",
   "6xl": "max-w-6xl",
   wide: "max-w-[91rem]",
 } as const;

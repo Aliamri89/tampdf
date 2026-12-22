@@ -31,6 +31,7 @@ export const tr: DeepPartial<Dictionary> = {
       title: "Tarayıcınızda ücretsiz PDF ve görsel araçları",
       dropLabel: "PDF dosyasını buraya sürükleyip bırakın",
       uploadButton: "Yükle",
+      uploadMore: "Daha fazla dosya yükle",
     },
     moreTools: "Daha fazla araç",
     quickStart: "Hızlı başlangıç · PDF sıkıştır",

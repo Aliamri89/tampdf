@@ -112,11 +112,13 @@ export function createStaticCmsPage(
     // Unwrap the converter's outer <div> so splitting at a heading can never
     // leave unbalanced tags (which the browser repairs → hydration mismatch).
     const rawHtml = richTextToHtml(doc.content);
-    const html = rawHtml.match(/^\s*<div class="payload-richtext">([\s\S]*)<\/div>\s*$/)?.[1] ?? rawHtml;
+    const html = (rawHtml.match(/^\s*<div class="payload-richtext">([\s\S]*)<\/div>\s*$/)?.[1] ?? rawHtml)
+      // An email address on a line of its own becomes a button (see .cms-email in globals.css).
+      .replace(/<p>(\s*<a href="mailto:[^"]*"[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>\s*<\/p>)/g, '<p class="cms-email">$1');
     const headingCount = html.split("<h2").length - 1;
     const splitAt = appendix && headingCount >= 2 ? html.lastIndexOf("<h2") : html.length;
     const proseClassName =
-      "[&_a]:text-brand-600 [&_a]:underline [&_h2]:mt-6 [&_h2]:text-xl md:[&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-foreground [&_h3]:mt-5 [&_h3]:text-lg md:[&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-foreground [&_li]:ms-5 [&_ol]:list-decimal [&_ul]:list-disc";
+      "[&>*+*]:mt-4 [&_a]:text-brand-600 [&_a]:underline dark:[&_a]:text-brand-400 [&_h2]:mt-8 [&_h2]:text-xl md:[&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-foreground [&_h3]:mt-6 [&_h3]:text-lg md:[&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-foreground [&_li]:ms-5 [&_li+li]:mt-1 [&_ol]:list-decimal [&_ul]:list-disc";
 
     return (
       <StaticPage locale={locale} title={doc.title}>

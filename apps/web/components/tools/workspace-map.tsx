@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 
 function WorkspaceLoading() {
   return (
-    <Card className="flex items-center justify-center p-6 py-20 sm:p-8">
+    <Card className="flex min-h-[19rem] items-center justify-center rounded-lg p-6 sm:min-h-[22rem] sm:p-8">
       <Loader2 size={22} className="animate-spin text-foreground/40" />
     </Card>
   );

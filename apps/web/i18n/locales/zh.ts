@@ -31,6 +31,7 @@ export const zh: DeepPartial<Dictionary> = {
       title: "浏览器中的免费 PDF 和图片工具",
       dropLabel: "将 PDF 文件拖放到此处",
       uploadButton: "上传",
+      uploadMore: "上传更多文件",
     },
     moreTools: "更多工具",
     quickStart: "快速开始 · 压缩 PDF",

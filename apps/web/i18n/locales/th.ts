@@ -31,6 +31,7 @@ export const th: DeepPartial<Dictionary> = {
       title: "เครื่องมือ PDF และรูปภาพฟรีในเบราว์เซอร์ของคุณ",
       dropLabel: "ลากและวางไฟล์ PDF ที่นี่",
       uploadButton: "อัปโหลด",
+      uploadMore: "อัปโหลดไฟล์เพิ่ม",
     },
     moreTools: "เครื่องมืออื่น ๆ",
     quickStart: "เริ่มอย่างรวดเร็ว · บีบอัด PDF",

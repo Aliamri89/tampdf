@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Icon } from "@/components/icon";
 import { useDictionary } from "@/i18n/locale-context";
 import { HOME_GROUP_ORDER, homeGroupOf, type HomeGroupId } from "@/lib/home-groups";
@@ -12,6 +12,13 @@ export interface GridTool {
   name: string;
   icon: string;
   category: "pdf" | "image";
+}
+
+/** How many columns are free after `count` cards, for each of the grid's column counts below. */
+function fillerSpans(count: number): CSSProperties {
+  return Object.fromEntries(
+    [2, 3, 4, 5].map((columns) => [`--span-${columns}`, columns - (count % columns)]),
+  ) as CSSProperties;
 }
 
 type Filter = "all" | HomeGroupId | "image";
@@ -28,11 +35,14 @@ export function ToolsGrid({
   locale,
   tools,
   imageLabel,
+  filler,
 }: {
   locale: string;
   tools: GridTool[];
   /** Localised name of the image-tools category, used for its filter chip. */
   imageLabel: string;
+  /** Shown after the last card of the full list, stretched over whatever is left of that row. */
+  filler?: ReactNode;
 }) {
   const dict = useDictionary().home;
   const [filter, setFilter] = useState<Filter>("all");
@@ -110,6 +120,14 @@ export function ToolsGrid({
           </li>
           );
         })}
+        {filler && filter === "all" && (
+          <li
+            style={fillerSpans(visible.length)}
+            className="[grid-column:span_var(--span-2)] sm:[grid-column:span_var(--span-3)] md:[grid-column:span_var(--span-4)] lg:[grid-column:span_var(--span-5)]"
+          >
+            {filler}
+          </li>
+        )}
       </ul>
     </div>
   );

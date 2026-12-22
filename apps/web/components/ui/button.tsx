@@ -40,7 +40,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer",
+        "inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer",
         focusRing,
         variants[variant],
         sizes[size],
@@ -65,7 +65,7 @@ export function LinkButton({
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors",
+        "inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-colors",
         focusRing,
         variants[variant],
         sizes[size],

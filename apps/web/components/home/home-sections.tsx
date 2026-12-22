@@ -91,7 +91,7 @@ export function SectionLink({
   return (
     <Link
       href={href}
-      className={`inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand-600 transition-colors hover:text-brand-700 ${className ?? ""}`}
+      className={`inline-flex h-11 items-center gap-2 rounded-md border border-border bg-surface px-5 text-[15px] font-bold text-foreground transition-colors hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 ${className ?? ""}`}
     >
       {label}
       <ArrowRight size={16} className="rtl:rotate-180" />

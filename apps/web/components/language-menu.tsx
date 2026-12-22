@@ -28,10 +28,13 @@ import { cn } from "@/lib/utils";
 export function LanguageMenu({
   locale,
   placement = "bottom",
+  compact = false,
 }: {
   locale: Locale;
   /** Which side of the button the dropdown opens on ("top" for controls at the bottom of the page). */
   placement?: "bottom" | "top";
+  /** For the header: matches its other buttons, and shows only the globe on small screens. */
+  compact?: boolean;
 }) {
   const pathname = usePathname();
   const dict = useDictionary();
@@ -64,11 +67,17 @@ export function LanguageMenu({
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={dict.header.languageMenu.ariaLabel}
-        className="inline-flex h-9 w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border px-3 text-sm font-medium text-foreground/70 transition-colors hover:border-brand-300 hover:text-foreground"
+        className={cn(
+          "inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border text-sm font-medium text-foreground/70 transition-colors hover:border-brand-300 hover:text-foreground",
+          compact ? "h-10 min-w-10 justify-center sm:px-3" : "h-10 px-3.5",
+        )}
       >
-        <Globe size={15} className="shrink-0" />
-        {localeNativeNames[locale]}
-        <ChevronDown size={14} className={cn("shrink-0 transition-transform", open && "rotate-180")} />
+        <Globe size={compact ? 18 : 15} className="shrink-0" />
+        <span className={cn(compact && "hidden sm:inline")}>{localeNativeNames[locale]}</span>
+        <ChevronDown
+          size={14}
+          className={cn("shrink-0 transition-transform", compact && "hidden sm:block", open && "rotate-180")}
+        />
       </button>
 
       {open && (
@@ -76,6 +85,8 @@ export function LanguageMenu({
           className={cn(
             "absolute end-0 z-50 max-h-[60vh] w-[min(92vw,20rem)] overflow-y-auto rounded-2xl border border-border bg-surface p-2 shadow-xl sm:w-[26rem] lg:max-h-none lg:w-[30rem] lg:overflow-visible",
             placement === "top" ? "bottom-full mb-2" : "top-full mt-2",
+            // On a phone the button is not at the screen's edge, so span the header's width instead.
+            compact && "max-sm:fixed max-sm:inset-x-4 max-sm:top-16 max-sm:w-auto",
           )}
           role="menu"
         >

@@ -31,6 +31,7 @@ export const ja: DeepPartial<Dictionary> = {
       title: "ブラウザで使える無料のPDF・画像ツール",
       dropLabel: "PDFファイルをここにドラッグ＆ドロップ",
       uploadButton: "アップロード",
+      uploadMore: "ファイルをさらに追加",
     },
     moreTools: "その他のツール",
     quickStart: "クイックスタート · PDFを圧縮",

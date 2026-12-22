@@ -31,6 +31,7 @@ export const vi: DeepPartial<Dictionary> = {
       title: "Công cụ PDF và ảnh miễn phí ngay trên trình duyệt",
       dropLabel: "Kéo và thả tệp PDF vào đây",
       uploadButton: "Tải lên",
+      uploadMore: "Tải thêm tệp lên",
     },
     moreTools: "Thêm công cụ",
     quickStart: "Bắt đầu nhanh · Nén PDF",

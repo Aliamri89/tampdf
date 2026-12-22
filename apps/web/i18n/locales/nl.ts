@@ -31,6 +31,7 @@ export const nl: DeepPartial<Dictionary> = {
       title: "Gratis PDF- en afbeeldingstools in je browser",
       dropLabel: "Sleep een PDF-bestand hierheen",
       uploadButton: "Uploaden",
+      uploadMore: "Meer bestanden uploaden",
     },
     moreTools: "Meer tools",
     quickStart: "Snel starten · PDF comprimeren",

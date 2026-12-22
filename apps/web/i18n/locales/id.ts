@@ -31,6 +31,7 @@ export const id: DeepPartial<Dictionary> = {
       title: "Alat PDF dan gambar gratis di browser Anda",
       dropLabel: "Seret dan lepas file PDF di sini",
       uploadButton: "Unggah",
+      uploadMore: "Unggah file lainnya",
     },
     moreTools: "Alat lainnya",
     quickStart: "Mulai cepat · Kompres PDF",

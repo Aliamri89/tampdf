@@ -31,6 +31,7 @@ export const hi: DeepPartial<Dictionary> = {
       title: "आपके ब्राउज़र में मुफ़्त PDF और इमेज टूल",
       dropLabel: "PDF फ़ाइल यहाँ खींचकर छोड़ें",
       uploadButton: "अपलोड",
+      uploadMore: "और फ़ाइलें अपलोड करें",
     },
     moreTools: "और टूल",
     quickStart: "तुरंत शुरू करें · PDF कंप्रेस करें",

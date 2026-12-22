@@ -31,6 +31,7 @@ export const el: DeepPartial<Dictionary> = {
       title: "Δωρεάν εργαλεία PDF και εικόνων στον περιηγητή σας",
       dropLabel: "Σύρετε και αφήστε εδώ ένα αρχείο PDF",
       uploadButton: "Μεταφόρτωση",
+      uploadMore: "Μεταφόρτωση περισσότερων αρχείων",
     },
     moreTools: "Περισσότερα εργαλεία",
     quickStart: "Γρήγορη έναρξη · Συμπίεση PDF",

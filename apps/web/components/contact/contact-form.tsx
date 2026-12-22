@@ -9,7 +9,7 @@ const fieldClass =
   "mt-1.5 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-base text-foreground placeholder:text-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400";
 const errorClass = "mt-1 text-sm text-red-600";
 const primaryButton =
-  "rounded-lg bg-brand-600 px-6 py-2.5 font-semibold text-white transition-colors hover:bg-brand-700 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2";
+  "rounded-md bg-brand-500 px-6 py-2.5 font-semibold text-white transition-colors hover:bg-brand-600 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2";
 
 type Errors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
 

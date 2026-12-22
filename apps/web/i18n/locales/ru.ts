@@ -31,6 +31,7 @@ export const ru: DeepPartial<Dictionary> = {
       title: "Бесплатные инструменты для PDF и изображений в браузере",
       dropLabel: "Перетащите сюда PDF-файл",
       uploadButton: "Загрузить",
+      uploadMore: "Загрузить ещё файлы",
     },
     moreTools: "Другие инструменты",
     quickStart: "Быстрый старт · Сжать PDF",

@@ -31,6 +31,7 @@ export const da: DeepPartial<Dictionary> = {
       title: "Gratis PDF- og billedværktøjer i din browser",
       dropLabel: "Træk og slip en PDF-fil her",
       uploadButton: "Upload",
+      uploadMore: "Upload flere filer",
     },
     moreTools: "Flere værktøjer",
     quickStart: "Hurtig start · Komprimer PDF",

@@ -31,6 +31,7 @@ export const cs: DeepPartial<Dictionary> = {
       title: "Bezplatné nástroje pro PDF a obrázky v prohlížeči",
       dropLabel: "Přetáhněte sem soubor PDF",
       uploadButton: "Nahrát",
+      uploadMore: "Nahrát další soubory",
     },
     moreTools: "Další nástroje",
     quickStart: "Rychlý start · Komprimovat PDF",

@@ -14,6 +14,7 @@ import {
 import { AdSlot } from "@/components/ads/ad-slot";
 import { Icon } from "@/components/icon";
 import { PageBackdrop } from "@/components/page-backdrop";
+import { ToolGuide } from "@/components/tools/guide/tool-guide";
 import { ToolCard } from "@/components/tools/tool-card";
 import { ToolWorkspace } from "@/components/tools/workspace-map";
 import { AccordionItem } from "@/components/ui/accordion";
@@ -135,28 +136,30 @@ export default async function ToolPage({
           </nav>
         </Container>
 
-        <Container className="pt-7 pb-8 text-center">
-          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-md bg-brand-500 text-white shadow-lg shadow-brand-500/25">
-            <Icon name={tool.icon} size={30} strokeWidth={2.1} />
-          </span>
-          <h1 className="mx-auto mt-5 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
-            {tool.name}
-          </h1>
-          <p className="mx-auto mt-3 max-w-xl text-lg text-foreground/65">{tool.shortDescription}</p>
-          <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 text-sm font-medium text-foreground/70 ring-1 ring-border">
-            <Lock size={15} className="text-brand-500" /> {dict.tool.processedClient}
-          </p>
+        <Container className="pt-6 pb-7 text-center">
+          <div className="flex items-center justify-center gap-3.5 sm:gap-4">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-brand-500 text-white shadow-lg shadow-brand-500/25 sm:h-14 sm:w-14">
+              <Icon name={tool.icon} strokeWidth={2.1} className="h-6 w-6 sm:h-7 sm:w-7" />
+            </span>
+            <h1 className="min-w-0 text-start text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{tool.name}</h1>
+          </div>
+          <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-foreground/70">{tool.shortDescription}</p>
         </Container>
 
-        <Container maxWidth="3xl" className="pb-14">
+        <Container id="tool" maxWidth="5xl" className="scroll-mt-24 pb-14">
           <ToolWorkspace slug={tool.slug} />
+          <p className="mt-4 flex items-center justify-center gap-2 text-center text-[15px] text-foreground/65">
+            <Lock size={15} className="shrink-0 text-brand-500" /> {dict.tool.processedClient}
+          </p>
         </Container>
 
         <AdSlot placement="tool" label={dict.tool.adLabel} />
 
-        <Container maxWidth="3xl" className="pb-14">
-          <h2 className="text-xl font-bold">{dict.tool.faqHeading}</h2>
-          <div className="mt-5 space-y-3">
+        <ToolGuide tool={tool} locale={locale} />
+
+        <Container maxWidth="3xl" className="pb-14 sm:pb-16">
+          <h2 className="text-center text-2xl font-bold tracking-tight sm:text-3xl">{dict.staticPages.faq.title}</h2>
+          <div className="mt-6 space-y-3">
             {tool.faq.map((item) => (
               <AccordionItem key={item.question} question={item.question}>
                 {item.answer}
@@ -165,19 +168,10 @@ export default async function ToolPage({
           </div>
         </Container>
 
-        {/* About the tool: below "How to use", so the tool itself stays at the top. */}
-        <Container maxWidth="3xl" className="pb-14">
-          <div className="space-y-4 rounded-xl border border-border bg-surface p-6 text-base leading-relaxed text-foreground/75 sm:p-8 sm:text-lg">
-            {tool.longDescription.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
-          </div>
-        </Container>
-
         {relatedTools.length > 0 && (
           <Container className="pb-20">
-            <h2 className="text-xl font-bold">{dict.tool.relatedHeading}</h2>
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <h2 className="text-center text-2xl font-bold tracking-tight sm:text-3xl">{dict.tool.relatedHeading}</h2>
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:max-lg:*:last:odd:col-span-2 lg:grid-cols-3">
               {relatedTools.map((related) => (
                 <ToolCard key={related.slug} tool={related} locale={locale} />
               ))}

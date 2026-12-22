@@ -12,7 +12,7 @@ const en = {
     home: "Home",
   },
   tool: {
-    processedClient: "Processed in your browser .. files are never uploaded to us",
+    processedClient: "Processed in your browser. Your files are never uploaded to us",
     adLabel: "Advertisement",
     faqHeading: "How to use",
     relatedHeading: "Related tools",
@@ -40,6 +40,7 @@ const en = {
       title: "Free PDF and Image Tools in Your Browser",
       dropLabel: "Drag & drop a PDF file here",
       uploadButton: "Upload",
+      uploadMore: "Upload more files",
     },
     moreTools: "More tools",
     groups: {
@@ -793,7 +794,7 @@ const ar: typeof en = {
     home: "الرئيسية",
   },
   tool: {
-    processedClient: "تتم المعالجة داخل متصفحك .. لا يتم رفع الملفات لدينا أبدًا",
+    processedClient: "تتم المعالجة داخل متصفحك، ولا تُرفع ملفاتك إلينا أبدًا",
     adLabel: "إعلان",
     faqHeading: "كيفية الاستخدام",
     relatedHeading: "أدوات ذات صلة",
@@ -825,7 +826,8 @@ const ar: typeof en = {
       badge: "الخيار الأفضل لإدارة ملفات PDF للمستقلين والمحترفين",
       title: "أدوات PDF والصور مجانًا داخل متصفحك",
       dropLabel: "اسحب وأفلت ملف PDF هنا",
-      uploadButton: "تحميل",
+      uploadButton: "ارفع ملفك",
+      uploadMore: "ارفع المزيد من الملفات",
     },
     moreTools: "المزيد من الأدوات",
     groups: {
