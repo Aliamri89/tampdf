@@ -136,14 +136,12 @@ export function HeaderMenu({ locale, groups }: { locale: string; groups: MenuGro
               onClick={() => openCategory(group.id)}
               aria-haspopup="true"
               aria-controls={`${panelId}-${group.id}`}
-              className="flex w-full items-center justify-between gap-4 rounded-lg px-3 py-2.5 text-start text-base font-bold text-foreground transition-colors hover:bg-surface-muted"
+              className="flex w-full items-center gap-2.5 whitespace-nowrap rounded-lg px-2.5 py-2.5 text-start text-base font-bold text-foreground transition-colors hover:bg-surface-muted"
             >
-              <span className="flex items-center gap-2.5 whitespace-nowrap">
-                <Icon name={group.icon} size={18} className={accentOf(group.id)} />
-                {group.name}
-              </span>
-              {/* Points to the side the tools panel extends to: left in English, right in Arabic. */}
-              <ChevronLeft size={18} className="shrink-0 rtl:rotate-180" />
+              {/* On the outer side the tools panel extends to, pointing at it: left in English, right in Arabic. */}
+              <ChevronLeft size={20} className="shrink-0 rtl:rotate-180" />
+              <Icon name={group.icon} size={18} className={cn("shrink-0", accentOf(group.id))} />
+              {group.name}
             </button>
           ))}
 
