@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cache } from "react";
 import { ChevronRight } from "lucide-react";
-import { getLocalizedSiteConfig, isValidLocale, toArticleLocale } from "@tampdf/config";
+import {
+  getLocalizedSiteConfig,
+  indexableArticleLocales,
+  isValidLocale,
+  toArticleLocale,
+} from "@tampdf/config";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/ads/ad-slot";
 import { ArticleCta } from "@/components/article/article-cta";
@@ -27,6 +32,7 @@ import {
   shouldShowToc,
 } from "@/lib/article";
 import { safeJsonLd } from "@/lib/json-ld";
+import { localeSeo } from "@/lib/locale-seo";
 import { getPayloadClient } from "@/lib/payload-client";
 import { articleProseClassName } from "@/lib/prose";
 import { richTextToArticleContent } from "@/lib/richtext";
@@ -97,15 +103,7 @@ export async function generateMetadata({
     description,
     // Articles are written in English and Arabic only; the other languages
     // show the English text, so they are kept out of search results.
-    robots: uiLocale === articleLocale ? undefined : { index: false, follow: true },
-    alternates: {
-      canonical: `/${articleLocale}${path}`,
-      languages: {
-        en: `/en${path}`,
-        ar: `/ar${path}`,
-        "x-default": `/en${path}`,
-      },
-    },
+    ...localeSeo(uiLocale, path, indexableArticleLocales),
     openGraph: {
       type: "article",
       title,

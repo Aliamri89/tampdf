@@ -43,6 +43,15 @@ export type Locale = (typeof languageMenuOptions)[number]["code"];
 
 export const defaultLocale: Locale = "en";
 
+/**
+ * The languages search engines may index. This list is the only switch:
+ * robots, hreflang and sitemap.xml all follow it (see `apps/web/lib/locale-seo.ts`
+ * and `apps/web/app/sitemap.ts`). Every other language keeps working for
+ * visitors but is served `noindex, follow`, because its tool pages are only
+ * partly translated. Add a code here once that language's content is complete.
+ */
+export const indexableLocales: readonly Locale[] = ["en", "ar"];
+
 const RTL_LOCALES = new Set(["ar"]);
 
 export const localeDirection: Record<Locale, "ltr" | "rtl"> = Object.fromEntries(
@@ -74,3 +83,11 @@ export function isValidLocale(value: string): value is Locale {
 export function toArticleLocale(locale: Locale): "en" | "ar" {
   return locale === "ar" ? "ar" : "en";
 }
+
+/**
+ * Same as `indexableLocales`, for the blog: a language that only shows the
+ * English articles stays out even after it is added to `indexableLocales`.
+ */
+export const indexableArticleLocales: readonly Locale[] = indexableLocales.filter(
+  (locale) => toArticleLocale(locale) === locale,
+);

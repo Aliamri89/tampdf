@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { isValidLocale, toArticleLocale } from "@tampdf/config";
+import { indexableArticleLocales, isValidLocale, toArticleLocale } from "@tampdf/config";
 import { notFound } from "next/navigation";
 import { BlogPostCard } from "@/components/article/blog-post-card";
 import { StaticPage } from "@/components/static-page";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { localeSeo } from "@/lib/locale-seo";
 import { buildStaticPageMetadata } from "@/lib/static-page-metadata";
 import { getPayloadClient } from "@/lib/payload-client";
 import type { Post } from "@/payload/payload-types";
@@ -23,15 +24,7 @@ export async function generateMetadata({
     dict.staticPages.blog.intro,
   );
   // The article list is only real content in English and Arabic (see the article page).
-  const articleLocale = toArticleLocale(locale);
-  return {
-    ...metadata,
-    robots: locale === articleLocale ? undefined : { index: false, follow: true },
-    alternates: {
-      canonical: `/${articleLocale}/blog`,
-      languages: { en: "/en/blog", ar: "/ar/blog", "x-default": "/en/blog" },
-    },
-  };
+  return { ...metadata, ...localeSeo(locale, "/blog", indexableArticleLocales) };
 }
 
 export default async function BlogPage({

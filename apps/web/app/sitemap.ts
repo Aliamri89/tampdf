@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { locales, siteConfig, tools } from "@tampdf/config";
+import { indexableArticleLocales, indexableLocales, siteConfig, tools } from "@tampdf/config";
+import { languageAlternates } from "@/lib/locale-seo";
 import { getPayloadClient } from "@/lib/payload-client";
 
 const STATIC_PAGE_PATHS = [
@@ -11,15 +12,10 @@ const STATIC_PAGE_PATHS = [
   "/cookie-policy",
 ];
 
-type LanguageAlternates = (path: string) => Record<string, string>;
-
-/** The blog (list and articles) is written in English and Arabic only. */
-const ARTICLE_LOCALES = ["en", "ar"] as const;
-const articleAlternates: LanguageAlternates = (path) => ({
-  en: `${siteConfig.url}/en${path}`,
-  ar: `${siteConfig.url}/ar${path}`,
-  "x-default": `${siteConfig.url}/en${path}`,
-});
+// Only indexable languages are listed; the others are `noindex` (see lib/locale-seo.ts).
+const pageAlternates = (path: string) => languageAlternates(path, indexableLocales, siteConfig.url);
+const articleAlternates = (path: string) =>
+  languageAlternates(path, indexableArticleLocales, siteConfig.url);
 
 // Like `[locale]/layout.tsx`, this route is prerendered at build time (SSG)
 // and would otherwise stay frozen with whatever posts existed at the last
@@ -29,37 +25,32 @@ const articleAlternates: LanguageAlternates = (path) => ({
 export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const languageAlternates: LanguageAlternates = (path) => ({
-    ...Object.fromEntries(locales.map((locale) => [locale, `${siteConfig.url}/${locale}${path}`])),
-    "x-default": `${siteConfig.url}/en${path}`,
-  });
-
-  const homeEntries: MetadataRoute.Sitemap = locales.map((locale) => ({
+  const homeEntries: MetadataRoute.Sitemap = indexableLocales.map((locale) => ({
     url: `${siteConfig.url}/${locale}`,
     changeFrequency: "weekly",
     priority: 1,
-    alternates: { languages: languageAlternates("") },
+    alternates: { languages: pageAlternates("") },
   }));
 
-  const toolEntries: MetadataRoute.Sitemap = locales.flatMap((locale) =>
+  const toolEntries: MetadataRoute.Sitemap = indexableLocales.flatMap((locale) =>
     tools.map((tool) => ({
       url: `${siteConfig.url}/${locale}/${tool.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
-      alternates: { languages: languageAlternates(`/${tool.slug}`) },
+      alternates: { languages: pageAlternates(`/${tool.slug}`) },
     })),
   );
 
-  const staticPageEntries: MetadataRoute.Sitemap = locales.flatMap((locale) =>
+  const staticPageEntries: MetadataRoute.Sitemap = indexableLocales.flatMap((locale) =>
     STATIC_PAGE_PATHS.map((path) => ({
       url: `${siteConfig.url}/${locale}${path}`,
       changeFrequency: "yearly" as const,
       priority: 0.3,
-      alternates: { languages: languageAlternates(path) },
+      alternates: { languages: pageAlternates(path) },
     })),
   );
 
-  const blogEntries: MetadataRoute.Sitemap = ARTICLE_LOCALES.map((locale) => ({
+  const blogEntries: MetadataRoute.Sitemap = indexableArticleLocales.map((locale) => ({
     url: `${siteConfig.url}/${locale}/blog`,
     changeFrequency: "weekly" as const,
     priority: 0.5,
@@ -93,7 +84,7 @@ async function getPublishedPostEntries(): Promise<MetadataRoute.Sitemap> {
       limit: 0,
     });
 
-    return ARTICLE_LOCALES.flatMap((locale) =>
+    return indexableArticleLocales.flatMap((locale) =>
       posts.map((post) => {
         const path = `/blog/${post.slug}`;
         return {

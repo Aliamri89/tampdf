@@ -8,7 +8,6 @@ import {
   getLocalizedSiteConfig,
   getLocalizedTool,
   isValidLocale,
-  locales,
   tools,
 } from "@tampdf/config";
 import { AdSlot } from "@/components/ads/ad-slot";
@@ -21,6 +20,7 @@ import { AccordionItem } from "@/components/ui/accordion";
 import { Container } from "@/components/ui/container";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { safeJsonLd } from "@/lib/json-ld";
+import { localeSeo } from "@/lib/locale-seo";
 import { getToolAccent } from "@/lib/tool-accent";
 
 export function generateStaticParams() {
@@ -46,13 +46,7 @@ export async function generateMetadata({
     title,
     description,
     keywords: tool.keywords,
-    alternates: {
-      canonical: `/${locale}${path}`,
-      languages: {
-        ...Object.fromEntries(locales.map((l) => [l, `/${l}${path}`])),
-        "x-default": `/en${path}`,
-      },
-    },
+    ...localeSeo(locale, path),
     openGraph: { title, description, url: `/${locale}${path}` },
     twitter: { title, description },
   };

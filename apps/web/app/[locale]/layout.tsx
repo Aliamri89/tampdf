@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Tajawal } from "next/font/google";
 import { notFound } from "next/navigation";
-import { getLocalizedSiteConfig, isValidLocale, localeDirection, locales } from "@tampdf/config";
+import { getLocalizedSiteConfig, isValidLocale, localeDirection } from "@tampdf/config";
 import { AnalyticsBeacon } from "@/components/analytics-beacon";
 import { AdSenseScript } from "@/components/ads/adsense-script";
 import { AnalyticsScripts } from "@/components/analytics/analytics-scripts";
@@ -13,6 +13,7 @@ import { ThemeInitScript } from "@/components/theme-init-script";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { LocaleProvider } from "@/i18n/locale-context";
 import { getSettings } from "@/lib/get-settings";
+import { localeSeo } from "@/lib/locale-seo";
 import { getServices } from "@/lib/services";
 import "../globals.css";
 
@@ -61,13 +62,7 @@ export async function generateMetadata({
     metadataBase: new URL(siteConfig.url),
     title: { default: title, template: `%s | ${siteName}` },
     description: siteConfig.description,
-    alternates: {
-      canonical: `/${locale}`,
-      languages: Object.fromEntries([
-        ...locales.map((l) => [l, `/${l}`]),
-        ["x-default", "/en"],
-      ]),
-    },
+    ...localeSeo(locale, ""),
     openGraph: {
       type: "website",
       siteName,
