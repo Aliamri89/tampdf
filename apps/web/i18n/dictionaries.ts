@@ -36,7 +36,7 @@ const en = {
   },
   home: {
     hero: {
-      badge: "The best choice for managing PDF files for freelancers and professionals",
+      badge: "Your files never leave your device",
       title: "Free PDF and Image Tools in Your Browser",
       dropLabel: "Drag & drop a PDF file here",
       uploadButton: "Upload",
@@ -823,7 +823,7 @@ const ar: typeof en = {
   },
   home: {
     hero: {
-      badge: "الخيار الأفضل لإدارة ملفات PDF للمستقلين والمحترفين",
+      badge: "ملفاتك لا تغادر جهازك",
       title: "أدوات PDF والصور مجانًا داخل متصفحك",
       dropLabel: "اسحب وأفلت ملف PDF هنا",
       uploadButton: "ارفع ملفك",

@@ -87,9 +87,9 @@ export const siteConfig = {
   name: "TAMPDF",
   domain: "tampdf.com",
   url: "https://tampdf.com",
-  tagline: "All Your PDF Tools in One Place",
+  tagline: "All Your PDF and Image Tools in One Place",
   description:
-    "Free, fast, and easy-to-use PDF tools with no installs and no sign-ups. Everything runs securely in your browser.",
+    "Free, fast, and easy-to-use PDF and image tools with no installs and no sign-ups. Everything runs securely in your browser.",
 };
 
 /**

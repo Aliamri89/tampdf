@@ -27,7 +27,7 @@ export const cs: DeepPartial<Dictionary> = {
   card: { comingSoon: "Již brzy" },
   home: {
     hero: {
-      badge: "Nejlepší volba pro soubory PDF pro freelancery a profesionály",
+      badge: "Vaše soubory nikdy neopustí vaše zařízení",
       title: "Bezplatné nástroje pro PDF a obrázky v prohlížeči",
       dropLabel: "Přetáhněte sem soubor PDF",
       uploadButton: "Nahrát",

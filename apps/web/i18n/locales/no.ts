@@ -27,7 +27,7 @@ export const no: DeepPartial<Dictionary> = {
   card: { comingSoon: "Kommer snart" },
   home: {
     hero: {
-      badge: "Det beste valget for PDF-filer for frilansere og profesjonelle",
+      badge: "Filene dine forlater aldri enheten din",
       title: "Gratis PDF- og bildeverktøy i nettleseren din",
       dropLabel: "Dra og slipp en PDF-fil her",
       uploadButton: "Last opp",

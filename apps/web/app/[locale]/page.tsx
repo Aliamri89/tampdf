@@ -83,8 +83,7 @@ export default async function HomePage({
     category: tool.category,
   }));
 
-  const imageLabel =
-    getLocalizedCategories(locale).find((category) => category.id === "image")?.name ?? "Image Tools";
+  const categories = getLocalizedCategories(locale).map(({ id, name }) => ({ id, name }));
 
   const [posts, faqs] = await Promise.all([
     getLatestPosts(articleLocale),
@@ -132,7 +131,7 @@ export default async function HomePage({
         <div className="flex items-center justify-center gap-3 sm:gap-4">
           <span aria-hidden className="h-px w-8 shrink-0 bg-brand-500 sm:w-16" />
           <p className="text-lg font-semibold leading-snug text-foreground/85 sm:text-xl">
-            <HighlightedText text={dict.home.hero.badge} highlight={highlight} />
+            {dict.home.hero.badge}
           </p>
           <span aria-hidden className="h-px w-8 shrink-0 bg-brand-500 sm:w-16" />
         </div>
@@ -150,14 +149,12 @@ export default async function HomePage({
         <HeroUploader />
       </Container>
 
-      {/* `id`s kept for the footer's "+N more" column links (`#pdf` / `#image`). */}
-      <section id="pdf" className="scroll-mt-20 pb-6 pt-16 sm:pt-24">
-        <span id="image" className="sr-only" aria-hidden />
+      <section className="pb-6 pt-16 sm:pt-24">
         <Container>
           <h2 className="mb-6 text-center text-2xl font-bold tracking-tight text-foreground sm:mb-8 sm:text-3xl">
             {dict.home.moreTools}
           </h2>
-          <ToolsGrid locale={locale} tools={tools} imageLabel={imageLabel} filler={<PrivacyTile dict={dict} rtl={localeDirection[locale] === "rtl"} />} />
+          <ToolsGrid locale={locale} tools={tools} categories={categories} filler={<PrivacyTile dict={dict} rtl={localeDirection[locale] === "rtl"} />} />
         </Container>
       </section>
 

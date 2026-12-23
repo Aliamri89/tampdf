@@ -27,7 +27,7 @@ export const tr: DeepPartial<Dictionary> = {
   card: { comingSoon: "Yakında" },
   home: {
     hero: {
-      badge: "Serbest çalışanlar ve profesyoneller için en iyi PDF seçimi",
+      badge: "Dosyalarınız cihazınızdan asla çıkmaz",
       title: "Tarayıcınızda ücretsiz PDF ve görsel araçları",
       dropLabel: "PDF dosyasını buraya sürükleyip bırakın",
       uploadButton: "Yükle",

@@ -19,92 +19,92 @@ interface CategoryTranslation {
  */
 export const siteByLocale: Partial<Record<Locale, SiteTranslation>> = {
   es: {
-    tagline: "Todas tus herramientas PDF en un solo lugar",
-    description: "Herramientas PDF gratuitas, rápidas y fáciles de usar — sin instalaciones, sin registros. Todo funciona de forma segura en tu navegador.",
+    tagline: "Todas tus herramientas de PDF e imágenes en un solo lugar",
+    description: "Herramientas de PDF e imágenes gratuitas, rápidas y fáciles de usar — sin instalaciones, sin registros. Todo funciona de forma segura en tu navegador.",
   },
   fr: {
-    tagline: "Tous vos outils PDF au même endroit",
-    description: "Des outils PDF gratuits, rapides et faciles à utiliser — sans installation, sans inscription. Tout fonctionne en toute sécurité dans votre navigateur.",
+    tagline: "Tous vos outils PDF et image au même endroit",
+    description: "Des outils PDF et image gratuits, rapides et faciles à utiliser — sans installation, sans inscription. Tout fonctionne en toute sécurité dans votre navigateur.",
   },
   de: {
-    tagline: "Alle deine PDF-Tools an einem Ort",
-    description: "Kostenlose, schnelle und einfache PDF-Tools — keine Installation, keine Anmeldung. Alles läuft sicher in deinem Browser.",
+    tagline: "Alle deine PDF- und Bild-Tools an einem Ort",
+    description: "Kostenlose, schnelle und einfache PDF- und Bild-Tools — keine Installation, keine Anmeldung. Alles läuft sicher in deinem Browser.",
   },
   it: {
-    tagline: "Tutti i tuoi strumenti PDF in un unico posto",
-    description: "Strumenti PDF gratuiti, veloci e facili da usare — senza installazioni, senza registrazione. Tutto funziona in modo sicuro nel tuo browser.",
+    tagline: "Tutti i tuoi strumenti PDF e immagini in un unico posto",
+    description: "Strumenti PDF e immagini gratuiti, veloci e facili da usare — senza installazioni, senza registrazione. Tutto funziona in modo sicuro nel tuo browser.",
   },
   pt: {
-    tagline: "Todas as suas ferramentas de PDF em um só lugar",
-    description: "Ferramentas de PDF gratuitas, rápidas e fáceis de usar — sem instalação, sem cadastro. Tudo funciona com segurança no seu navegador.",
+    tagline: "Todas as suas ferramentas de PDF e imagens em um só lugar",
+    description: "Ferramentas de PDF e imagens gratuitas, rápidas e fáceis de usar — sem instalação, sem cadastro. Tudo funciona com segurança no seu navegador.",
   },
   nl: {
-    tagline: "Al je PDF-tools op één plek",
-    description: "Gratis, snelle en eenvoudige PDF-tools — geen installatie, geen registratie. Alles werkt veilig in je browser.",
+    tagline: "Al je PDF- en afbeeldingstools op één plek",
+    description: "Gratis, snelle en eenvoudige PDF- en afbeeldingstools — geen installatie, geen registratie. Alles werkt veilig in je browser.",
   },
   tr: {
-    tagline: "Tüm PDF Araçlarınız Tek Yerde",
-    description: "Ücretsiz, hızlı ve kullanımı kolay PDF araçları — kurulum yok, kayıt yok. Her şey tarayıcınızda güvenle çalışır.",
+    tagline: "Tüm PDF ve Görsel Araçlarınız Tek Yerde",
+    description: "Ücretsiz, hızlı ve kullanımı kolay PDF ve görsel araçları — kurulum yok, kayıt yok. Her şey tarayıcınızda güvenle çalışır.",
   },
   ru: {
-    tagline: "Все ваши PDF-инструменты в одном месте",
-    description: "Бесплатные, быстрые и простые инструменты для PDF — без установки, без регистрации. Всё работает безопасно прямо в вашем браузере.",
+    tagline: "Все ваши инструменты для PDF и изображений в одном месте",
+    description: "Бесплатные, быстрые и простые инструменты для PDF и изображений — без установки, без регистрации. Всё работает безопасно прямо в вашем браузере.",
   },
   zh: {
-    tagline: "所有 PDF 工具，一站搞定",
-    description: "免费、快速、易用的 PDF 工具 — 无需安装，无需注册。一切都在您的浏览器中安全运行。",
+    tagline: "所有 PDF 和图片工具，一站搞定",
+    description: "免费、快速、易用的 PDF 和图片工具 — 无需安装，无需注册。一切都在您的浏览器中安全运行。",
   },
   ja: {
-    tagline: "すべてのPDFツールを1か所に",
-    description: "無料・高速・簡単に使えるPDFツール — インストール不要、登録不要。すべてブラウザ内で安全に動作します。",
+    tagline: "すべてのPDF・画像ツールを1か所に",
+    description: "無料・高速・簡単に使えるPDF・画像ツール — インストール不要、登録不要。すべてブラウザ内で安全に動作します。",
   },
   ko: {
-    tagline: "모든 PDF 도구를 한곳에서",
-    description: "무료로 빠르고 사용하기 쉬운 PDF 도구 — 설치도, 가입도 필요 없습니다. 모든 작업이 브라우저에서 안전하게 처리됩니다.",
+    tagline: "모든 PDF·이미지 도구를 한곳에서",
+    description: "무료로 빠르고 사용하기 쉬운 PDF·이미지 도구 — 설치도, 가입도 필요 없습니다. 모든 작업이 브라우저에서 안전하게 처리됩니다.",
   },
   hi: {
-    tagline: "आपके सभी PDF टूल एक ही जगह",
-    description: "मुफ़्त, तेज़ और उपयोग में आसान PDF टूल — कोई इंस्टॉलेशन नहीं, कोई साइनअप नहीं। सब कुछ आपके ब्राउज़र में सुरक्षित रूप से चलता है।",
+    tagline: "आपके सभी PDF और इमेज टूल एक ही जगह",
+    description: "मुफ़्त, तेज़ और उपयोग में आसान PDF और इमेज टूल — कोई इंस्टॉलेशन नहीं, कोई साइनअप नहीं। सब कुछ आपके ब्राउज़र में सुरक्षित रूप से चलता है।",
   },
   id: {
-    tagline: "Semua Alat PDF Anda dalam Satu Tempat",
-    description: "Alat PDF gratis, cepat, dan mudah digunakan — tanpa instalasi, tanpa pendaftaran. Semuanya berjalan dengan aman di browser Anda.",
+    tagline: "Semua Alat PDF dan Gambar Anda dalam Satu Tempat",
+    description: "Alat PDF dan gambar gratis, cepat, dan mudah digunakan — tanpa instalasi, tanpa pendaftaran. Semuanya berjalan dengan aman di browser Anda.",
   },
   vi: {
-    tagline: "Mọi công cụ PDF trong một nơi",
-    description: "Công cụ PDF miễn phí, nhanh và dễ sử dụng — không cần cài đặt, không cần đăng ký. Mọi thứ hoạt động an toàn ngay trong trình duyệt của bạn.",
+    tagline: "Mọi công cụ PDF và ảnh trong một nơi",
+    description: "Công cụ PDF và ảnh miễn phí, nhanh và dễ sử dụng — không cần cài đặt, không cần đăng ký. Mọi thứ hoạt động an toàn ngay trong trình duyệt của bạn.",
   },
   th: {
-    tagline: "เครื่องมือ PDF ทั้งหมดของคุณในที่เดียว",
-    description: "เครื่องมือ PDF ฟรี รวดเร็ว และใช้งานง่าย — ไม่ต้องติดตั้ง ไม่ต้องสมัครสมาชิก ทุกอย่างทำงานอย่างปลอดภัยในเบราว์เซอร์ของคุณ",
+    tagline: "เครื่องมือ PDF และรูปภาพทั้งหมดของคุณในที่เดียว",
+    description: "เครื่องมือ PDF และรูปภาพฟรี รวดเร็ว และใช้งานง่าย — ไม่ต้องติดตั้ง ไม่ต้องสมัครสมาชิก ทุกอย่างทำงานอย่างปลอดภัยในเบราว์เซอร์ของคุณ",
   },
   pl: {
-    tagline: "Wszystkie Twoje narzędzia PDF w jednym miejscu",
-    description: "Darmowe, szybkie i łatwe w użyciu narzędzia PDF — bez instalacji, bez rejestracji. Wszystko działa bezpiecznie w Twojej przeglądarce.",
+    tagline: "Wszystkie Twoje narzędzia do PDF i obrazów w jednym miejscu",
+    description: "Darmowe, szybkie i łatwe w użyciu narzędzia do PDF i obrazów — bez instalacji, bez rejestracji. Wszystko działa bezpiecznie w Twojej przeglądarce.",
   },
   sv: {
-    tagline: "Alla dina PDF-verktyg på ett ställe",
-    description: "Gratis, snabba och lättanvända PDF-verktyg — ingen installation, ingen registrering. Allt körs säkert i din webbläsare.",
+    tagline: "Alla dina PDF- och bildverktyg på ett ställe",
+    description: "Gratis, snabba och lättanvända PDF- och bildverktyg — ingen installation, ingen registrering. Allt körs säkert i din webbläsare.",
   },
   da: {
-    tagline: "Alle dine PDF-værktøjer ét sted",
-    description: "Gratis, hurtige og nemme PDF-værktøjer — ingen installation, ingen registrering. Alt kører sikkert i din browser.",
+    tagline: "Alle dine PDF- og billedværktøjer ét sted",
+    description: "Gratis, hurtige og nemme PDF- og billedværktøjer — ingen installation, ingen registrering. Alt kører sikkert i din browser.",
   },
   no: {
-    tagline: "Alle PDF-verktøyene dine på ett sted",
-    description: "Gratis, raske og enkle PDF-verktøy — ingen installasjon, ingen registrering. Alt kjører sikkert i nettleseren din.",
+    tagline: "Alle PDF- og bildeverktøyene dine på ett sted",
+    description: "Gratis, raske og enkle PDF- og bildeverktøy — ingen installasjon, ingen registrering. Alt kjører sikkert i nettleseren din.",
   },
   fi: {
-    tagline: "Kaikki PDF-työkalusi yhdessä paikassa",
-    description: "Ilmaisia, nopeita ja helppokäyttöisiä PDF-työkaluja — ei asennusta, ei rekisteröitymistä. Kaikki toimii turvallisesti selaimessasi.",
+    tagline: "Kaikki PDF- ja kuvatyökalusi yhdessä paikassa",
+    description: "Ilmaisia, nopeita ja helppokäyttöisiä PDF- ja kuvatyökaluja — ei asennusta, ei rekisteröitymistä. Kaikki toimii turvallisesti selaimessasi.",
   },
   cs: {
-    tagline: "Všechny vaše nástroje pro PDF na jednom místě",
-    description: "Bezplatné, rychlé a snadno použitelné nástroje pro PDF — žádná instalace, žádná registrace. Vše běží bezpečně přímo ve vašem prohlížeči.",
+    tagline: "Všechny vaše nástroje pro PDF a obrázky na jednom místě",
+    description: "Bezplatné, rychlé a snadno použitelné nástroje pro PDF a obrázky — žádná instalace, žádná registrace. Vše běží bezpečně přímo ve vašem prohlížeči.",
   },
   el: {
-    tagline: "Όλα τα εργαλεία PDF σας σε ένα μέρος",
-    description: "Δωρεάν, γρήγορα και εύχρηστα εργαλεία PDF — χωρίς εγκατάσταση, χωρίς εγγραφή. Όλα λειτουργούν με ασφάλεια μέσα στο πρόγραμμα περιήγησής σας.",
+    tagline: "Όλα τα εργαλεία PDF και εικόνων σας σε ένα μέρος",
+    description: "Δωρεάν, γρήγορα και εύχρηστα εργαλεία PDF και εικόνων — χωρίς εγκατάσταση, χωρίς εγγραφή. Όλα λειτουργούν με ασφάλεια μέσα στο πρόγραμμα περιήγησής σας.",
   },
 };
 

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type CSSProperties, type ReactNode } from "react";
+import { isFormatIcon } from "@/components/format-icon";
 import { Icon } from "@/components/icon";
 import { useDictionary } from "@/i18n/locale-context";
 import { HOME_GROUP_ORDER, homeGroupOf, type HomeGroupId } from "@/lib/home-groups";
@@ -11,8 +12,10 @@ export interface GridTool {
   slug: string;
   name: string;
   icon: string;
-  category: "pdf" | "image";
+  category: CategoryId;
 }
+
+type CategoryId = "pdf" | "image";
 
 /** How many columns are free after `count` cards, for each of the grid's column counts below. */
 function fillerSpans(count: number): CSSProperties {
@@ -26,7 +29,9 @@ type Filter = "all" | HomeGroupId | "image";
 /**
  * Square tool cards with a filter-chip bar. Every card is a real link and all
  * of them are in the server-rendered HTML (the default filter is "All"), so
- * the tools stay crawlable; filtering only hides the rest afterwards.
+ * the tools stay crawlable; filtering only hides the rest afterwards. "All"
+ * lists the PDF tools and the image tools under their own headings; every
+ * other chip shows one plain grid.
  *
  * Icon colour is fixed per category (PDF tools red, image tools blue) and
  * does not depend on the theme.
@@ -34,13 +39,13 @@ type Filter = "all" | HomeGroupId | "image";
 export function ToolsGrid({
   locale,
   tools,
-  imageLabel,
+  categories,
   filler,
 }: {
   locale: string;
   tools: GridTool[];
-  /** Localised name of the image-tools category, used for its filter chip. */
-  imageLabel: string;
+  /** The two categories in display order, with their localised names. */
+  categories: { id: CategoryId; name: string }[];
   /** Shown after the last card of the full list, stretched over whatever is left of that row. */
   filler?: ReactNode;
 }) {
@@ -48,13 +53,8 @@ export function ToolsGrid({
   const [filter, setFilter] = useState<Filter>("all");
 
   const filters: Filter[] = ["all", ...HOME_GROUP_ORDER, "image"];
-  const visible = tools.filter((tool) =>
-    filter === "all"
-      ? true
-      : filter === "image"
-        ? tool.category === "image"
-        : homeGroupOf(tool.slug) === filter,
-  );
+  const imageLabel = categories.find((category) => category.id === "image")?.name;
+  const inCategory = (id: CategoryId) => tools.filter((tool) => tool.category === id);
 
   return (
     <div>
@@ -90,10 +90,52 @@ export function ToolsGrid({
         })}
       </div>
 
-      <ul className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
-        {visible.map((tool) => {
-          const isImageTool = tool.category === "image";
-          return (
+      {filter === "all" ? (
+        categories.map((category, index) => (
+          // The ids are the targets of the breadcrumb and footer links (`#pdf`, `#image`).
+          <section key={category.id} id={category.id} className={cn("scroll-mt-24", index === 0 ? "mt-8" : "mt-12")}>
+            <h3 className="flex items-center gap-3 text-xl font-bold text-foreground sm:text-2xl">
+              <span
+                aria-hidden
+                className={cn("h-7 w-1.5 rounded-full", category.id === "image" ? "bg-[#2563eb]" : "bg-[#ed0a0a]")}
+              />
+              {category.name}
+            </h3>
+            <ToolList
+              locale={locale}
+              tools={inCategory(category.id)}
+              filler={index === categories.length - 1 ? filler : undefined}
+              className="mt-5"
+            />
+          </section>
+        ))
+      ) : (
+        <ToolList
+          locale={locale}
+          tools={filter === "image" ? inCategory("image") : tools.filter((tool) => homeGroupOf(tool.slug) === filter)}
+          className="mt-7"
+        />
+      )}
+    </div>
+  );
+}
+
+function ToolList({
+  locale,
+  tools,
+  filler,
+  className,
+}: {
+  locale: string;
+  tools: GridTool[];
+  filler?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <ul className={cn("grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5", className)}>
+      {tools.map((tool) => {
+        const isImageTool = tool.category === "image";
+        return (
           <li key={tool.slug}>
             <Link
               href={`/${locale}/${tool.slug}`}
@@ -111,24 +153,23 @@ export function ToolsGrid({
                     : "bg-[#ed0a0a] shadow-[#ed0a0a]/25",
                 )}
               >
-                <Icon name={tool.icon} size={34} strokeWidth={2} />
+                <Icon name={tool.icon} size={isFormatIcon(tool.icon) ? 42 : 34} strokeWidth={2} />
               </span>
               <span className="line-clamp-2 text-balance text-base font-semibold leading-snug text-foreground sm:text-lg">
                 {tool.name}
               </span>
             </Link>
           </li>
-          );
-        })}
-        {filler && filter === "all" && (
-          <li
-            style={fillerSpans(visible.length)}
-            className="[grid-column:span_var(--span-2)] sm:[grid-column:span_var(--span-3)] md:[grid-column:span_var(--span-4)] lg:[grid-column:span_var(--span-5)]"
-          >
-            {filler}
-          </li>
-        )}
-      </ul>
-    </div>
+        );
+      })}
+      {filler && (
+        <li
+          style={fillerSpans(tools.length)}
+          className="[grid-column:span_var(--span-2)] sm:[grid-column:span_var(--span-3)] md:[grid-column:span_var(--span-4)] lg:[grid-column:span_var(--span-5)]"
+        >
+          {filler}
+        </li>
+      )}
+    </ul>
   );
 }

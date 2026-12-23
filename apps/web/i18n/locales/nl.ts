@@ -27,7 +27,7 @@ export const nl: DeepPartial<Dictionary> = {
   card: { comingSoon: "Binnenkort beschikbaar" },
   home: {
     hero: {
-      badge: "De beste keuze voor PDF-bestanden voor freelancers en professionals",
+      badge: "Je bestanden verlaten nooit je apparaat",
       title: "Gratis PDF- en afbeeldingstools in je browser",
       dropLabel: "Sleep een PDF-bestand hierheen",
       uploadButton: "Uploaden",

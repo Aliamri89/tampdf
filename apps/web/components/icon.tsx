@@ -19,7 +19,6 @@ import {
   Images,
   ListOrdered,
   Minimize2,
-  RefreshCw,
   RotateCw,
   Scaling,
   Scissors,
@@ -28,6 +27,7 @@ import {
   Trash2,
   type LucideIcon,
 } from "lucide-react";
+import { FormatIcon, isFormatIcon } from "@/components/format-icon";
 
 const icons: Record<string, LucideIcon> = {
   FileText,
@@ -55,7 +55,6 @@ const icons: Record<string, LucideIcon> = {
   FlipHorizontal,
   GalleryHorizontalEnd,
   FileStack,
-  RefreshCw,
   Expand,
 };
 
@@ -63,6 +62,7 @@ export function Icon({
   name,
   ...props
 }: { name: string } & React.ComponentProps<LucideIcon>) {
+  if (isFormatIcon(name)) return <FormatIcon name={name} size={props.size} className={props.className} />;
   const LucideIconComponent = icons[name] ?? FileText;
   return <LucideIconComponent {...props} />;
 }

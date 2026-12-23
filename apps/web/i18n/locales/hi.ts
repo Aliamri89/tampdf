@@ -27,7 +27,7 @@ export const hi: DeepPartial<Dictionary> = {
   card: { comingSoon: "जल्द आ रहा है" },
   home: {
     hero: {
-      badge: "फ्रीलांसरों और प्रोफेशनल्स के लिए PDF का सबसे अच्छा विकल्प",
+      badge: "आपकी फ़ाइलें कभी आपके डिवाइस से बाहर नहीं जातीं",
       title: "आपके ब्राउज़र में मुफ़्त PDF और इमेज टूल",
       dropLabel: "PDF फ़ाइल यहाँ खींचकर छोड़ें",
       uploadButton: "अपलोड",

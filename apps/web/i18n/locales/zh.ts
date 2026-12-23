@@ -27,7 +27,7 @@ export const zh: DeepPartial<Dictionary> = {
   card: { comingSoon: "即将推出" },
   home: {
     hero: {
-      badge: "为自由职业者和专业人士打造的最佳 PDF 工具",
+      badge: "您的文件始终不会离开您的设备",
       title: "浏览器中的免费 PDF 和图片工具",
       dropLabel: "将 PDF 文件拖放到此处",
       uploadButton: "上传",
