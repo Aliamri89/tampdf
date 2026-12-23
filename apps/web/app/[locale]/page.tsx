@@ -141,8 +141,8 @@ export default async function HomePage({
         </h1>
 
         {/* Says what the box below actually does, since it is one specific tool. */}
-        <p className="mx-auto mb-4 mt-6 w-fit rounded-lg bg-brand-50 px-5 py-2.5 text-2xl font-extrabold leading-tight tracking-tight text-brand-700 dark:bg-brand-500/10 dark:text-brand-400 sm:text-3xl lg:text-4xl">
-          {dict.home.quickStart}
+        <p className="mx-auto mb-4 mt-6 w-fit rounded-lg border border-home-border bg-home-card px-5 py-2.5 text-balance text-2xl font-extrabold leading-tight tracking-tight text-foreground shadow-sm sm:text-3xl lg:text-4xl">
+          <HighlightedText text={dict.home.quickStart} highlight={highlight} />
         </p>
       </Container>
       <Container maxWidth="5xl">

@@ -20,6 +20,7 @@ export function Header({ locale }: { locale: Locale }) {
     tools: getLocalizedToolsByCategory(category.id, locale).map((tool) => ({
       slug: tool.slug,
       name: tool.name,
+      shortName: tool.shortName ?? tool.name,
       icon: tool.icon,
     })),
   }));
@@ -32,7 +33,10 @@ export function Header({ locale }: { locale: Locale }) {
           <HeaderNav locale={locale} groups={groups} blogLabel={dict.footer.blog} />
         </div>
         <div className="flex items-center gap-2">
-          <LanguageMenu locale={locale} compact />
+          {/* Phones switch language from the footer, which has the same menu. */}
+          <div className="max-md:hidden">
+            <LanguageMenu locale={locale} compact />
+          </div>
           <ThemeToggle />
           <HeaderMenu locale={locale} groups={groups} />
         </div>
